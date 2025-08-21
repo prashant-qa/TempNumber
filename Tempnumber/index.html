@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Temp Number Service</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(to right, #00c6ff, #0072ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      color: #333;
+    }
+
+    .container {
+      text-align: center;
+      padding: 40px;
+      background-color: white;
+      border-radius: 20px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 400px;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #0072ff;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      background-color: #0072ff;
+      color: white;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #005dc1;
+    }
+
+    #number-display, #otp-display {
+      font-weight: bold;
+      margin: 20px 0;
+      font-size: 18px;
+    }
+
+    .input-section {
+      margin-top: 20px;
+    }
+
+    input[type="text"] {
+      padding: 10px;
+      font-size: 16px;
+      width: 80%;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📱 Temporary Phone Number</h1>
+    <button onclick="generateNumber()">Generate Number</button>
+    <p id="number-display">Your number will appear here</p>
+
+    <div class="input-section">
+      <input type="text" id="entered-number" placeholder="Paste number here to check OTP" />
+      <br><br>
+      <button onclick="checkNumberForOTP()">Check OTP</button>
+    </div>
+
+    <div id="otp-section" style="display:none;">
+      <h2>📨 OTP Received</h2>
+      <p id="otp-display">Waiting for OTP...</p>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
